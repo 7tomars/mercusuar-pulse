@@ -1,0 +1,201 @@
+{
+  "generatedAt": "2026-12-05T14:21:36.298Z",
+  "mode": "live",
+  "regime": {
+    "regime": "Risk-Off",
+    "reason": "Market cap -13.32% 24h, fear & greed 2."
+  },
+  "global": {
+    "btcDominance": 54.268420309005,
+    "totalMarketCapUsd": 1605399027147.007,
+    "marketCapChange24hPct": -13.32105147
+  },
+  "fearGreed": {
+    "value": 2,
+    "update_time": "2026-12-05T14:08:10.025Z",
+    "value_classification": "Extreme fear"
+  },
+  "topMovers": [
+    {
+      "symbol": "STABLE",
+      "note": "STABLE turun 30.32% (24h), -30.03% (7d), volume/market-cap 33.0%."
+    },
+    {
+      "symbol": "MNT",
+      "note": "MNT turun 27.98% (24h), -33.82% (7d), volume/market-cap 89.6%."
+    },
+    {
+      "symbol": "INJ",
+      "note": "INJ turun 24.32% (24h), -22.70% (7d), volume/market-cap 42.6%."
+    },
+    {
+      "symbol": "XMR",
+      "note": "XMR turun 24.26% (24h), -41.82% (7d), volume/market-cap 1.4%."
+    },
+    {
+      "symbol": "STRK",
+      "note": "STRK naik 23.35% (24h), +45.65% (7d), volume/market-cap 89.5%. PARABOLIC — flag waspada, bukan sinyal kejar."
+    }
+  ],
+  "screener": [
+    {
+      "symbol": "USDT",
+      "change24h": 0.01,
+      "volRatio": 1.0256,
+      "note": "USDT naik 0.01% (24h), -0.04% (7d), volume/market-cap 102.6%."
+    },
+    {
+      "symbol": "USDC",
+      "change24h": -0.02,
+      "volRatio": 0.5973,
+      "note": "USDC turun 0.02% (24h), -0.02% (7d), volume/market-cap 59.7%."
+    },
+    {
+      "symbol": "DAI",
+      "change24h": -0.06,
+      "volRatio": 0.0331,
+      "note": "DAI turun 0.06% (24h), -0.03% (7d), volume/market-cap 3.3%."
+    },
+    {
+      "symbol": "XAUt",
+      "change24h": 1.37,
+      "volRatio": 0.1255,
+      "note": "XAUt naik 1.37% (24h), +2.82% (7d), volume/market-cap 12.6%."
+    },
+    {
+      "symbol": "RLUSD",
+      "change24h": -0.02,
+      "volRatio": 0.4444,
+      "note": "RLUSD turun 0.02% (24h), -0.02% (7d), volume/market-cap 44.4%."
+    },
+    {
+      "symbol": "USDG",
+      "change24h": -0.03,
+      "volRatio": 0.2767,
+      "note": "USDG turun 0.03% (24h), -0.01% (7d), volume/market-cap 27.7%."
+    },
+    {
+      "symbol": "PYUSD",
+      "change24h": 0.01,
+      "volRatio": 0.1,
+      "note": "PYUSD naik 0.01% (24h), -0.01% (7d), volume/market-cap 10.0%."
+    },
+    {
+      "symbol": "USD1",
+      "change24h": 0.01,
+      "volRatio": 0.8436,
+      "note": "USD1 naik 0.01% (24h), +0.03% (7d), volume/market-cap 84.4%."
+    },
+    {
+      "symbol": "PAXG",
+      "change24h": 1.53,
+      "volRatio": 0.2037,
+      "note": "PAXG naik 1.53% (24h), +2.94% (7d), volume/market-cap 20.4%."
+    },
+    {
+      "symbol": "U",
+      "change24h": 0.17,
+      "volRatio": 0.3588,
+      "note": "U naik 0.17% (24h), -0.00% (7d), volume/market-cap 35.9%."
+    },
+    {
+      "symbol": "USDD",
+      "change24h": 0.14,
+      "volRatio": 0.0361,
+      "note": "USDD naik 0.14% (24h), +0.03% (7d), volume/market-cap 3.6%."
+    },
+    {
+      "symbol": "VVV",
+      "change24h": 5.31,
+      "volRatio": 0.0938,
+      "note": "VVV naik 5.31% (24h), -10.71% (7d), volume/market-cap 9.4%."
+    },
+    {
+      "symbol": "ALGO",
+      "change24h": 8.89,
+      "volRatio": 0.377,
+      "note": "ALGO naik 8.89% (24h), +40.75% (7d), volume/market-cap 37.7%."
+    },
+    {
+      "symbol": "PIEVERSE",
+      "change24h": 5.19,
+      "volRatio": 0.0969,
+      "note": "PIEVERSE naik 5.19% (24h), -24.03% (7d), volume/market-cap 9.7%."
+    },
+    {
+      "symbol": "币安人生",
+      "change24h": 12.52,
+      "volRatio": 0.028,
+      "note": "币安人生 naik 12.52% (24h), +15.87% (7d), volume/market-cap 2.8%."
+    },
+    {
+      "symbol": "TUSD",
+      "change24h": 0.03,
+      "volRatio": 0.2068,
+      "note": "TUSD naik 0.03% (24h), -0.07% (7d), volume/market-cap 20.7%."
+    },
+    {
+      "symbol": "EURC",
+      "change24h": -0.13,
+      "volRatio": 0.6921,
+      "note": "EURC turun 0.13% (24h), -1.05% (7d), volume/market-cap 69.2%."
+    },
+    {
+      "symbol": "FDUSD",
+      "change24h": -0.03,
+      "volRatio": 1.337,
+      "note": "FDUSD turun 0.03% (24h), -0.34% (7d), volume/market-cap 133.7%."
+    }
+  ],
+  "watchlist": [
+    {
+      "symbol": "BTC",
+      "price": 43319.99603062793,
+      "change24h": -16.48,
+      "verdict": "WASPADA",
+      "note": "BTC turun 16.48% (24h), -26.76% (7d), volume/market-cap 13.0%."
+    },
+    {
+      "symbol": "SOL",
+      "price": 56.35249247994703,
+      "change24h": -14.03,
+      "verdict": "WASPADA",
+      "note": "SOL turun 14.03% (24h), -19.94% (7d), volume/market-cap 35.1%."
+    }
+  ],
+  "contentHook": "Pasar hari ini: Risk-Off. Market cap -13.32% 24h, fear & greed 2. Menurut Bos, ini hari buat masuk atau tunggu? A/B: A) Masuk bertahap B) Tunggu konfirmasi",
+  "evidence": [
+    {
+      "endpoint": "/v1/global-metrics/quotes/latest",
+      "mode": "live",
+      "status": 200,
+      "latencyMs": 11513,
+      "at": "2026-12-05T14:20:44.192836+00:00",
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v1/cryptocurrency/listings/latest",
+      "mode": "live",
+      "status": 200,
+      "latencyMs": 1096,
+      "at": "2026-12-05T14:20:45.373165+00:00",
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v1/cryptocurrency/quotes/latest",
+      "mode": "live",
+      "status": 200,
+      "latencyMs": 889,
+      "at": "2026-12-05T14:20:46.296427+00:00",
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v3/fear-and-greed/latest",
+      "mode": "live",
+      "status": 200,
+      "latencyMs": 716,
+      "at": "2026-12-05T14:20:47.110202+00:00",
+      "credit_count": 1
+    }
+  ]
+}

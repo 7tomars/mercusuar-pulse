@@ -27,8 +27,12 @@ This reproduces the brief from the captured responses deterministically.
 
 ## Status
 
-Live capture pending: it is added as soon as the event Startup-tier key is
-provisioned to the local environment through the secure API-access flow.
-Nothing in this repository claims live figures before that capture exists;
-the demo (`--demo`, and the GitHub Pages page) runs on clearly-labelled
-sample data in the real API response shape.
+**Live capture DONE — 5 Dec 2026, 14:20 UTC (21:20 WIB)**, via the secure
+API-access flow, on a Basic-tier key: all four endpoints returned HTTP 200
+with `credit_count` 1 each. `snapshot.live.json` and `brief.live.json` in
+this folder are that capture and the brief replayed from it. The capture was
+audited before publishing: it contains no API key (the key is only a request
+header; the only long hex strings present are `token_address` values inside
+the listings payload). The demo (`--demo`) still runs on clearly-labelled
+sample data in the real API response shape, and the GitHub Pages page shows
+the live capture first and the sample brief below it, labelled as sample.

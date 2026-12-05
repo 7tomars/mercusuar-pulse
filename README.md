@@ -2,8 +2,10 @@
 
 An **AI Agents and Automation** entry for *Build with CMC: API Hackathon Round 2* (`#BuildwithCMC`).
 
-**Live demo (sample data, no key needed):** https://7tomars.web.id/mercusuar-pulse/
-(GitHub Pages, served from `docs/` on the `main` branch.)
+**Live demo:** https://7tomars.web.id/mercusuar-pulse/
+(GitHub Pages, served from `docs/` on the `main` branch. The page leads with a
+**real live capture from 5 Dec 2026, 14:20 UTC** and keeps the sample-data
+brief below it, clearly labelled, for comparison.)
 
 Every morning, a human (or a cron job) asks the same questions: What regime is
 the market in? What moved, and *why* — in numbers, not vibes? What should a
@@ -36,7 +38,7 @@ CoinMarketCap API numbers by written rules, so judges can reproduce it.
 | `GET /v1/global-metrics/quotes/latest` | BTC dominance, total market cap + 24h change → regime classification |
 | `GET /v1/cryptocurrency/listings/latest` | Top movers + screener (volume / market-cap ratio, parabolic flag) |
 | `GET /v1/cryptocurrency/quotes/latest` | BTC/SOL watchlist prices and verdicts |
-| `GET /v3/fear-and-greed/latest` | Sentiment cross-check for the regime call (non-fatal if unavailable on the tier) |
+| `GET /v3/fear-and-greed/latest` | Sentiment cross-check for the regime call — **VERIFIED LIVE** 5 Dec 2026: HTTP 200 on the Basic tier, `credit_count` 1 (client still treats its failure as non-fatal) |
 
 ## Run it
 
@@ -74,40 +76,63 @@ responses with no network access, so a judge can verify the numbers in the
 brief against the captured API responses line by line. See `evidence/` for
 the capture procedure.
 
-> **Status:** the live capture is added once the event Startup-tier key is
-> provisioned to the local environment. Until then, everything in this repo
-> runs and is tested in demo mode, and the demo page shows the exact output
-> shape from sample data. No live figures are claimed anywhere in this repo
-> before that capture exists.
+## Evidence — live capture, 5 Dec 2026 21:20 WIB (14:20 UTC)
 
-## API feedback (honest draft, from building against the docs)
+Captured with a real CoinMarketCap API key (Basic tier) through the secure
+API-access flow. The key is only ever sent as the `X-CMC_PRO_API_KEY` request
+header — it appears in **no** committed file (audited: no key pattern, no
+`Authorization`/`api_key` string in the capture; the only long hex strings in
+it are `token_address` values that are part of the listings payload itself).
+
+| Endpoint | HTTP | Latency | credit_count | Response `status.timestamp` (UTC) |
+|---|---|---|---|---|
+| `GET /v1/global-metrics/quotes/latest` | 200 | 11,513 ms | 1 | 2026-12-05T14:20:44.871Z |
+| `GET /v1/cryptocurrency/listings/latest` | 200 | 1,096 ms | 1 | 2026-12-05T14:20:45.756Z |
+| `GET /v1/cryptocurrency/quotes/latest` | 200 | 889 ms | 1 | 2026-12-05T14:20:46.919Z |
+| `GET /v3/fear-and-greed/latest` | 200 | 716 ms | 1 | 2026-12-05T14:20:47.779Z |
+
+Artefacts: `evidence/snapshot.live.json` (raw responses + evidence array) and
+`evidence/brief.live.json` (the brief generated from that snapshot by replay).
+Headline results from the capture: regime **Risk-Off**, total market cap
+$1.61T (**-13.32%** 24h), BTC dominance **54.27%**, Fear & Greed **2
+(Extreme Fear)**, BTC **$43,320** (-16.48%) → WASPADA, SOL **$56.35**
+(-14.03%) → WASPADA. Verify offline:
+
+```bash
+node src/cli.js brief --input evidence/snapshot.live.json
+```
+
+## API feedback (from building + the live capture, 5 Dec 2026)
 
 What the API made possible:
 
 - One key and one base URL cover global metrics, listings, quotes and
-  sentiment — the whole brief is four calls, which makes a daily agent cheap
-  to run and easy to audit.
+  sentiment — the whole brief is four calls at `credit_count` 1 each, which
+  makes a daily agent cheap to run and easy to audit. The per-call
+  `credit_count` in the response envelope (`status`) makes budgeting exact.
 - `listings/latest` returning an array while `quotes/latest` returns an
   object keyed by symbol is a small inconsistency, but both shapes are
   documented and easy to normalise.
 
-Where it got in the way (draft — items marked *unverified* have not yet been
-confirmed against a live key):
+Where it got in the way:
 
 - **Fear & greed lives outside the `/v1` namespace** (`/v3/fear-and-greed/latest`).
   Discovering that the sentiment endpoint is versioned differently from the
   rest of the Pro API took a separate docs hunt; a cross-reference from the
-  market-data docs would help. *Whether the event Startup tier serves this
-  endpoint on the Pro API key is unverified — the client treats its failure
-  as non-fatal and the brief still completes from the other three endpoints.*
+  market-data docs would help. Verified live 5 Dec 2026: it serves fine on a
+  Basic-tier key (HTTP 200, `credit_count` 1) — the version split, not
+  access, is the friction.
 - **Field naming in global metrics is verbose**
-  (`total_market_cap_yesterday_percentage_change`); a shorter alias or a
-  field index in the docs would speed up first integration. *Unverified
-  against a live response at the time of writing.*
-- The free Basic tier's monthly credit budget is workable for development,
-  but the per-endpoint credit costs are only obvious after reading the
-  pricing/credits docs carefully — surfacing the credit cost of each call in
-  the response envelope would make agent budgeting much easier.
+  (`total_market_cap_yesterday_percentage_change`) — confirmed against the
+  live response; a shorter alias or a field index in the docs would speed up
+  first integration.
+- **Hackathon Startup-tier upgrade had not landed yet (fact, dated):** the
+  DoraHacks registration for this hackathon was completed on 4 Dec 2026, but
+  at the last dashboard check on **5 Dec 2026, 21:11 WIB** the account still
+  showed the **Basic** plan as active (Startup still offered as an upgrade).
+  The build therefore ran its live capture on Basic — which worked — but
+  participants watching for the promised tier may be confused about whether
+  their registration registered.
 
 ## Why an agent, not a dashboard
 
@@ -125,8 +150,8 @@ src/loadSnapshot.js  Snapshot file loader for --input replay
 src/sampleData.js    Sample responses in the real API shape (demo mode fixtures)
 src/cli.js           CLI: brief | movers | screener | watch | snapshot
 test/offline.test.js Offline test suite (node --test)
-docs/index.html      Static demo page (GitHub Pages) rendered from a sample brief
-evidence/            How live evidence is captured, and the capture itself
+docs/index.html      Static demo page (GitHub Pages): live capture on top, sample brief below
+evidence/            How live evidence is captured, the live capture + the brief it generated
 ```
 
 ## License
