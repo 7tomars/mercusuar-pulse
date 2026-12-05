@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercusuar Pulse — CMC Market Brief Agent (Demo)</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b0f14; --card:#131a22; --line:#243040; --txt:#e8eef4; --mut:#93a5b5; --acc:#f0b90b; --up:#2ebd85; --down:#f6465d; --warn:#ff7a45; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 28px 18px 48px; }
+  h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 26px 0 10px; }
+  .sub { color: var(--mut); margin: 0 0 6px; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:999px; border:1px solid var(--acc); color:var(--acc); font-weight:600; font-size:13px; }
+  .badge.warn { border-color: var(--warn); color: var(--warn); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-top:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .card .k { color:var(--mut); font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; }
+  .card .v { font-size:22px; font-weight:700; margin-top:2px; }
+  table { width:100%; border-collapse: collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:top; }
+  th { color:var(--mut); font-weight:600; } tr:last-child td { border-bottom:none; }
+  code { background:#0d141b; border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:13px; }
+  .flag { color:var(--warn); font-weight:700; }
+  .note { background:#171208; border:1px solid #4a380f; border-radius:12px; padding:12px 16px; color:#f5d67b; }
+  footer { color:var(--mut); margin-top:34px; font-size:13px; }
+  a { color: var(--acc); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mercusuar Pulse</h1>
+  <p class="sub">CMC Market Brief Agent — <em>Build with CMC: API Hackathon Round 2</em> · Track: AI Agents and Automation · <span class="badge">DEMO — sample data</span></p>
+  <p class="sub" id="generated"></p>
+
+  <h2>Market regime</h2>
+  <div class="card">
+    <span class="badge" id="regime"></span>
+    <p id="regime-reason" style="margin:10px 0 0"></p>
+    <div class="grid">
+      <div class="card"><div class="k">BTC dominance</div><div class="v" id="btc-dom"></div></div>
+      <div class="card"><div class="k">Total market cap</div><div class="v" id="mcap"></div></div>
+      <div class="card"><div class="k">Market cap 24h</div><div class="v" id="mcap-chg"></div></div>
+      <div class="card"><div class="k">Fear &amp; Greed</div><div class="v" id="fg"></div></div>
+    </div>
+  </div>
+
+  <h2>Top movers (deterministic explanations)</h2>
+  <table><thead><tr><th>Coin</th><th>What the numbers say</th></tr></thead><tbody id="movers"></tbody></table>
+
+  <h2>Watchlist — BTC / SOL</h2>
+  <div class="grid" id="watchlist"></div>
+
+  <h2>Screener (passed the written rules)</h2>
+  <p class="sub" id="screener"></p>
+
+  <h2>Evidence — CoinMarketCap API endpoints called</h2>
+  <table><thead><tr><th>Endpoint</th><th>Mode</th><th>Status</th></tr></thead><tbody id="evidence"></tbody></table>
+  <p class="sub">In a live run the same table records mode <code>live</code> with the real HTTP status, latency and timestamp per call. This demo page renders the sample-data brief so judges can see the exact output shape with no API key.</p>
+
+  <h2>Content hook (drafted by the agent)</h2>
+  <div class="note" id="hook"></div>
+
+  <footer>
+    Mercusuar Pulse is a deterministic agent: every sentence above is derived from CoinMarketCap API numbers by written rules — no LLM summaries, no invented figures.
+    Sample figures on this page are illustrative fixtures in the real API response shape, <strong>not live market data</strong>.
+    Not financial advice — educational tooling only. · <a href="https://github.com/7tomars/mercusuar-pulse">Source on GitHub</a>
+  </footer>
+</main>
+<script type="application/json" id="brief-data">{"generatedAt":"2026-12-05T14:09:53.592Z","mode":"demo","regime":{"regime":"Risk-On","reason":"Market cap +1.84% 24h, fear & greed 62."},"global":{"btcDominance":57.2,"totalMarketCapUsd":3210000000000,"marketCapChange24hPct":1.84},"fearGreed":{"value":62,"value_classification":"Greed","timestamp":"2026-12-04T00:00:00.000Z"},"topMovers":[{"symbol":"PEPE","note":"PEPE naik 24.70% (24h), +41.00% (7d), volume/market-cap 19.0%. PARABOLIC — flag waspada, bukan sinyal kejar."},{"symbol":"AVAX","note":"AVAX turun 6.20% (24h), -11.40% (7d), volume/market-cap 3.9%."},{"symbol":"LINK","note":"LINK naik 5.80% (24h), +9.30% (7d), volume/market-cap 4.9%."},{"symbol":"SOL","note":"SOL turun 3.40% (24h), -8.90% (7d), volume/market-cap 5.8%."},{"symbol":"ETH","note":"ETH naik 2.60% (24h), +6.10% (7d), volume/market-cap 5.1%."}],"screener":[{"symbol":"BTC","change24h":1.9,"volRatio":0.025,"note":"BTC naik 1.90% (24h), +4.20% (7d), volume/market-cap 2.5%."},{"symbol":"ETH","change24h":2.6,"volRatio":0.0511,"note":"ETH naik 2.60% (24h), +6.10% (7d), volume/market-cap 5.1%."},{"symbol":"SOL","change24h":-3.4,"volRatio":0.0582,"note":"SOL turun 3.40% (24h), -8.90% (7d), volume/market-cap 5.8%."},{"symbol":"LINK","change24h":5.8,"volRatio":0.049,"note":"LINK naik 5.80% (24h), +9.30% (7d), volume/market-cap 4.9%."}],"watchlist":[{"symbol":"BTC","price":97240,"change24h":1.9,"verdict":"TUNGGU-KONFIRMASI","note":"BTC naik 1.90% (24h), +4.20% (7d), volume/market-cap 2.5%."},{"symbol":"SOL","price":138.5,"change24h":-3.4,"verdict":"PANTAU","note":"SOL turun 3.40% (24h), -8.90% (7d), volume/market-cap 5.8%."}],"contentHook":"Pasar hari ini: Risk-On. Market cap +1.84% 24h, fear & greed 62. Menurut Bos, ini hari buat masuk atau tunggu? A/B: A) Masuk bertahap B) Tunggu konfirmasi","evidence":[{"endpoint":"/v1/global-metrics/quotes/latest","mode":"demo","status":"sample","latencyMs":0,"at":"2026-12-05T14:09:53.591Z"},{"endpoint":"/v1/cryptocurrency/listings/latest","mode":"demo","status":"sample","latencyMs":0,"at":"2026-12-05T14:09:53.592Z"},{"endpoint":"/v1/cryptocurrency/quotes/latest","mode":"demo","status":"sample","latencyMs":0,"at":"2026-12-05T14:09:53.592Z"},{"endpoint":"/v3/fear-and-greed/latest","mode":"demo","status":"sample","latencyMs":0,"at":"2026-12-05T14:09:53.592Z"}]}</script>
+<script>
+  const b = JSON.parse(document.getElementById("brief-data").textContent);
+  const $ = id => document.getElementById(id);
+  const fmtUsd = n => n >= 1e12 ? "$" + (n/1e12).toFixed(2) + "T" : n >= 1e9 ? "$" + (n/1e9).toFixed(1) + "B" : "$" + n;
+  $("generated").textContent = "Brief generated at " + b.generatedAt + " · mode: " + b.mode;
+  $("regime").textContent = b.regime.regime;
+  if (b.regime.regime.includes("Parabolic") || b.regime.regime === "Risk-Off") $("regime").classList.add("warn");
+  $("regime-reason").textContent = b.regime.reason;
+  $("btc-dom").textContent = b.global.btcDominance + "%";
+  $("mcap").textContent = fmtUsd(b.global.totalMarketCapUsd);
+  $("mcap-chg").textContent = (b.global.marketCapChange24hPct >= 0 ? "+" : "") + b.global.marketCapChange24hPct + "%";
+  $("fg").textContent = b.fearGreed ? b.fearGreed.value + " (" + b.fearGreed.value_classification + ")" : "n/a";
+  $("movers").innerHTML = b.topMovers.map(m => {
+    const sym = m.note.split(" ")[0];
+    const note = m.note.replace(/PARABOLIC/g, '<span class="flag">PARABOLIC</span>');
+    return "<tr><td><strong>" + sym + "</strong></td><td>" + note + "</td></tr>";
+  }).join("");
+  $("watchlist").innerHTML = b.watchlist.map(w =>
+    '<div class="card"><div class="k">' + w.symbol + '</div><div class="v">$' + w.price + '</div>' +
+    '<p style="margin:6px 0 0">' + (w.change24h >= 0 ? "+" : "") + w.change24h + '% (24h) → <strong>' + w.verdict + "</strong></p>" +
+    '<p class="sub" style="margin:4px 0 0">' + w.note + "</p></div>"
+  ).join("");
+  $("screener").textContent = b.screener.length ? b.screener.map(s => s.symbol + " (" + (s.change24h >= 0 ? "+" : "") + s.change24h + "%, vol/mcap " + (s.volRatio*100).toFixed(1) + "%)").join(" · ") : "No coin passed the screener rules in this snapshot.";
+  $("evidence").innerHTML = b.evidence.map(e => "<tr><td><code>" + e.endpoint + "</code></td><td>" + e.mode + "</td><td>" + e.status + "</td></tr>").join("");
+  $("hook").textContent = b.contentHook;
+</script>
+</body>
+</html>
