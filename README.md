@@ -2,7 +2,8 @@
 
 An **AI Agents and Automation** entry for *Build with CMC: API Hackathon Round 2* (`#BuildwithCMC`).
 
-**Live demo (sample data, no key needed):** https://7tomars.github.io/mercusuar-pulse/
+**Live demo (sample data, no key needed):** https://7tomars.web.id/mercusuar-pulse/
+(GitHub Pages, served from `docs/` on the `main` branch.)
 
 Every morning, a human (or a cron job) asks the same questions: What regime is
 the market in? What moved, and *why* — in numbers, not vibes? What should a
